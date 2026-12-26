@@ -121,6 +121,25 @@
   .sheet .btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
   .sheet .btns .btn{padding:11px;font-size:14.5px}
   input[type=file]{display:none}
+  #ltools{display:none!important}
+  /* แถบเครื่องมือด่วน: เปลี่ยนตามสิ่งที่เลือก */
+  .ctxbar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#fff;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none;min-height:58px}
+  .ctxbar::-webkit-scrollbar{display:none}
+  .ctxbar .lbl{flex:none;font-size:12px;color:var(--brand);font-weight:700;padding:0 4px 0 2px;white-space:nowrap}
+  .ctxbar button{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:52px;height:44px;padding:2px 8px;
+    border:1px solid var(--line);border-radius:10px;background:#f8f9fb;cursor:pointer;font-size:10.5px;color:var(--text);line-height:1.1}
+  .ctxbar button i{font-style:normal;font-size:18px;line-height:1}
+  .ctxbar button:active{background:#e9ecf3}
+  .ctxbar button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+  .ctxbar button.del{color:#c92a2a}
+  .ctxbar button.done{margin-left:auto;background:var(--gold);border-color:var(--gold);color:#13265F;font-weight:700}
+  .startcta{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;box-shadow:0 6px 20px rgba(19,38,95,.3);padding:12px 22px!important;font-size:15px!important;border-radius:99px!important}
+  details.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fbfbfd}
+  details.more summary{cursor:pointer;padding:11px 0;font-weight:600;color:var(--brand);font-size:13px;list-style:none}
+  details.more summary::before{content:"▸ ";}
+  details.more[open] summary::before{content:"▾ ";}
+  details.more[open]{padding-bottom:12px}
+  #editArea{width:100%;min-height:96px;font-size:18px;border:2px solid var(--brand);border-radius:10px;padding:10px}
 
   /* ===== มือถือ: เต็มจอพอดี [หัว][พรีวิว][แท็บเมนู ปัดซ้าย–ขวา][ปุ่มบันทึก] ===== */
   @media (max-width:899px){
@@ -131,7 +150,8 @@
     .app{display:flex;flex-direction:column;flex:1;min-height:0;height:auto}
     .stage{display:contents}               /* แถบเครื่องมือ พรีวิว ปุ่มบันทึก กระจายเป็นแถวของหน้าจอ */
     .toolbar{order:-3;flex:none}
-    .wrap{order:-2;flex:0 0 auto;height:42%}
+    .wrap{order:-2;flex:0 0 auto;height:40%}
+    .ctxbar{order:-1;padding:6px 8px}
     aside{order:0;border-right:0;flex:1;min-height:0;border-top:1px solid var(--line)}
     .toolbar{padding:5px 8px;gap:6px}
     .toolbar .seg button{padding:5px 9px;font-size:12px}
@@ -253,6 +273,7 @@
         <div class="row"><input type="color" id="t-color"><div class="swatches" id="swText"></div></div>
         <label class="f">จัดบรรทัด</label>
         <div class="seg" id="t-align"><button data-v="left">ชิดซ้าย</button><button data-v="center">กลาง</button><button data-v="right">ชิดขวา</button></div>
+        <details class="more" id="textMore"><summary>ตกแต่งเพิ่มเติม — ขอบ · เงา · พื้นหลัง · หมุน · ความทึบ</summary>
         <label class="chk"><input type="checkbox" id="t-stroke"> ขอบตัวอักษร</label>
         <div class="row" id="strokeRow" style="margin-top:6px"><input type="color" id="t-strokeColor">
           <div class="range" style="flex:1"><input type="range" id="t-strokeW" min="1" max="30"><output id="o-strokeW"></output></div></div>
@@ -264,6 +285,7 @@
         <div class="range"><input type="range" id="t-rot" min="-180" max="180"><output id="o-trot"></output></div>
         <label class="f" for="t-op">ความทึบ</label>
         <div class="range"><input type="range" id="t-op" min="10" max="100"><output id="o-top"></output></div>
+        </details>
       </div>
     </section>
 
@@ -331,6 +353,7 @@
       <ol class="guide">
         <li><b>รวมรูป</b> — แท็บ 🧩 กด “เพิ่มรูป” เลือกได้หลายรูป เลือกแบบการจัดวาง แตะช่องเพื่อซูม/เลื่อนรูป แล้วเลือกขนาด 1:1, 4:5, 3:4, 9:16 ด้านบน</li>
         <li><b>ตกแต่ง</b> — 🖼️ ใส่กรอบ · 🔤 เพิ่มข้อความและเลือกสไตล์ · 😀 ใส่ป้ายขายของ/อีโมจิ · 💧 ใส่โลโก้ลายน้ำ — <u>ลากชิ้นงานบนรูปไปวางที่ไหนก็ได้</u> จุดมุมขวาล่าง = ย่อ/ขยาย · จุดด้านบน = หมุน</li>
+        <li><b>แถบเครื่องมือด่วน</b> — ใต้รูปพรีวิวจะมีปุ่มลัดเปลี่ยนตามสิ่งที่แตะเลือก: รูปในช่อง (เปลี่ยน/ซูม/พอดีช่อง/ลบ) · ข้อความ (แก้ข้อความ/สี/ขนาด) · สติ๊กเกอร์ · กด <b>✓ เสร็จ</b> เพื่อเลิกเลือก · <b>แตะข้อความสองครั้ง</b> เพื่อพิมพ์แก้ได้ทันที</li>
         <li><b>ลบทีละรูป</b> — แตะรูปหรือชิ้นงานให้มีกรอบเลือก แล้วแตะปุ่ม <b style="color:#E03131">×</b> สีแดงที่มุม (รูปที่เหลือจะเลื่อนมาแทนที่เอง) · กด ↶ เพื่อย้อนกลับได้</li>
         <li><b>ซูมด้วยมือ</b> — ใช้ <b>สองนิ้วถ่างออก/หนีบเข้า</b> บนรูปในช่องเพื่อซูม · บนข้อความ/สติ๊กเกอร์ = ย่อขยายและหมุนได้พร้อมกัน · บน PC ใช้ล้อเมาส์</li>
         <li><b>บันทึก</b> — กด “บันทึกรูป” ได้ไฟล์ PNG ความละเอียดเต็ม ไม่มีเส้นช่วย</li>
@@ -354,7 +377,9 @@
         <button class="btn small danger" id="lDel" title="ลบ">🗑</button>
       </div>
     </div>
-    <div class="wrap" id="wrap"><canvas id="cv"></canvas></div>
+    <div class="wrap" id="wrap"><canvas id="cv"></canvas>
+      <button class="btn primary startcta hide" id="startCta">➕ เพิ่มรูปเพื่อเริ่มแต่ง</button></div>
+    <div class="ctxbar" id="ctxbar"></div>
     <div class="status">
       <span class="msg" id="msg"></span>
       <button class="btn primary" id="saveBtn">💾 บันทึกรูป (PNG)</button>
@@ -763,8 +788,67 @@ function drawNow() {
   const sc = cv.width / W();
   cctx.setTransform(sc, 0, 0, sc, 0, 0);
   render(cctx, true);
-  status();
+  status(); updateCtx();
 }
+
+/* ---------- แถบเครื่องมือด่วน (เปลี่ยนตามสิ่งที่เลือก) ---------- */
+let ctxKey = '', ctxT;
+const later = () => { clearTimeout(ctxT); ctxT = setTimeout(commit, 450); };
+function bumpLayer(k) { const L = selLayer(); if (!L) return; L.size = clamp(L.size * k, 10, 1400); if (L.type === 'text' || L.type === 'badge') L.size = Math.round(L.size); syncText(); syncSticker(); draw(); later(); }
+function bumpZoom(d) { if (selCell < 0) return; const c = S.cells[selCell]; c.zoom = clamp(c.zoom + d, 100, 400); syncZoom(); draw(); later(); }
+function editText() {
+  const L = selLayer(); if (!L || L.type !== 'text') return;
+  openModal('✏️ แก้ข้อความ', '<textarea id="editArea"></textarea><div class="hint">ขึ้นบรรทัดใหม่ได้ · สไตล์/สีปรับได้ที่แท็บ 🔤 ข้อความ</div>', [
+    { text:'✓ ตกลง', primary:true, onclick:() => { if (L.text !== old) commit(); } },
+    { text:'ยกเลิก', onclick:() => { L.text = old; syncText(); draw(); } }]);
+  const old = L.text, ta = $('editArea'); ta.value = L.text;
+  ta.oninput = () => { L.text = ta.value || ' '; syncText(); draw(); };
+  setTimeout(() => { ta.focus(); ta.select(); }, 60);
+}
+function ctxButtons() {
+  const B = (i, t, fn, cls = '') => ({ i, t, fn, cls });
+  const L = selLayer(), filled = S.cells.slice(0, LAYOUTS[S.layout].length).filter(c => c.img).length;
+  const lay = (L ? ['L', L.type, L.id] : selCell >= 0 ? ['C', selCell, !!S.cells[selCell].img] : ['N', filled > 0]).join(':');
+  if (L) {
+    const name = L.type === 'text' ? 'ข้อความ' : L.type === 'badge' ? 'ป้าย' : 'สติ๊กเกอร์';
+    const b = [];
+    if (L.type === 'text') b.push(B('✏️', 'แก้ข้อความ', editText, 'pri'), B('🎨', 'สี', () => $('t-color').click()));
+    if (L.type === 'badge') b.push(B('✏️', 'แก้คำ', () => { openTab('p-sticker'); setTimeout(() => $('s-text').focus(), 350); }, 'pri'));
+    b.push(B('➖', 'เล็กลง', () => bumpLayer(1 / 1.12)), B('➕', 'ใหญ่ขึ้น', () => bumpLayer(1.12)));
+    if (L.type === 'image') b.push(B('↔️', 'กลับด้าน', () => { L.flip = !L.flip; syncSticker(); commit(); draw(); }));
+    b.push(B('⧉', 'ทำสำเนา', () => $('lDup').click()), B('⬆', 'ไว้หน้า', () => $('lUp').click()), B('⬇', 'ไว้หลัง', () => $('lDown').click()),
+      B('🗑', 'ลบ', () => $('lDel').click(), 'del'), B('✓', 'เสร็จ', () => select(null), 'done'));
+    return { key:lay, label:name, b };
+  }
+  if (selCell >= 0) {
+    if (!S.cells[selCell].img) return { key:lay, label:`ช่อง ${selCell + 1}`, b:[B('➕', 'ใส่รูปช่องนี้', () => pickForCell(selCell), 'pri'), B('✓', 'เสร็จ', () => { selCell = -1; syncCollage(); draw(); }, 'done')] };
+    return { key:lay, label:`รูปที่ ${selCell + 1}`, b:[
+      B('🔁', 'เปลี่ยนรูป', () => pickForCell(selCell), 'pri'),
+      B('➖', 'ซูมออก', () => bumpZoom(-20)), B('➕', 'ซูมเข้า', () => bumpZoom(20)),
+      B('🎯', 'พอดีช่อง', () => { Object.assign(S.cells[selCell], { zoom:100, fx:50, fy:50 }); syncZoom(); commit(); draw(); }),
+      B('⇄', 'สลับถัดไป', () => $('cellSwapNext').click()),
+      B('🗑', 'ลบรูป', () => removePhoto(selCell), 'del'),
+      B('✓', 'เสร็จ', () => { selCell = -1; syncCollage(); draw(); }, 'done')] };
+  }
+  return { key:lay, label:'เพิ่ม', b:[
+    B('🖼️', 'รูป', () => $('addPhotoBtn').click(), filled ? '' : 'pri'),
+    B('🔤', 'ข้อความ', () => { $('addTextBtn').click(); setTimeout(editText, 80); }),
+    B('🏷️', 'ป้าย/อีโมจิ', () => openTab('p-sticker')),
+    B('🔲', 'กรอบ', () => openTab('p-frame')),
+    B('🧩', 'จัดวาง', () => openTab('p-collage')),
+    B('💧', 'ลายน้ำ', () => openTab('p-wm'))] };
+}
+function updateCtx() {
+  const filled = S.cells.some(c => c.img);
+  $('startCta').classList.toggle('hide', filled || !!S.layers.length);
+  const m = ctxButtons(); if (m.key === ctxKey) return; ctxKey = m.key;
+  const bar = $('ctxbar'); bar.innerHTML = '';
+  const lb = document.createElement('span'); lb.className = 'lbl'; lb.textContent = m.label; bar.appendChild(lb);
+  m.b.forEach(x => { const el = document.createElement('button'); el.type = 'button'; if (x.cls) el.className = x.cls;
+    el.innerHTML = `<i>${x.i}</i>${x.t}`; el.onclick = x.fn; bar.appendChild(el); });
+  bar.scrollLeft = 0;
+}
+$('startCta').onclick = () => $('addPhotoBtn').click();
 function status() {
   const n = LAYOUTS[S.layout].length, filled = S.cells.slice(0, n).filter(c => c.img && IMG[c.img]).length;
   const m = $('msg');
@@ -1060,7 +1144,7 @@ function hitLayer(p) {
   return null;
 }
 function hitCell(p) { return cellRects().findIndex(c => p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h); }
-let drag = null, pinch = null;
+let drag = null, pinch = null, lastTap = { id:null, t:0 };
 const ptrs = new Map();   // นิ้วที่แตะจออยู่ (สำหรับซูมสองนิ้ว)
 function startPinch() {
   const [a, b] = [...ptrs.values()].map(toCanvas), mid = { x:(a.x + b.x) / 2, y:(a.y + b.y) / 2 };
@@ -1093,7 +1177,11 @@ cv.addEventListener('pointerdown', e => {
   }
   if (!drag) {
     const hit = hitLayer(p);
-    if (hit) { if (hit.id !== selId) select(hit.id); drag = { mode:'move', L:hit, ox:p.x - hit.x * W(), oy:p.y - hit.y * H() }; }
+    if (hit) {
+      const now = Date.now();   // แตะสองครั้งบนข้อความ = แก้ข้อความ
+      if (hit.type === 'text' && lastTap.id === hit.id && now - lastTap.t < 380) { lastTap = { id:null, t:0 }; select(hit.id); editText(); return; }
+      lastTap = { id:hit.id, t:now };
+      if (hit.id !== selId) select(hit.id); drag = { mode:'move', L:hit, ox:p.x - hit.x * W(), oy:p.y - hit.y * H() }; }
     else {
       const ci = hitCell(p);
       if (selId) select(null);
