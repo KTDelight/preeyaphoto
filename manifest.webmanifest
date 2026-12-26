@@ -1,0 +1,17 @@
+{
+  "name": "Preeya Photo — แต่งรูป รวมรูป ใส่กรอบ",
+  "short_name": "Preeya Photo",
+  "description": "แต่งรูปในเบราว์เซอร์: รวมรูป ใส่กรอบ ตัวหนังสือ สติ๊กเกอร์ ลายน้ำ — รูปไม่ถูกอัปโหลดไปที่ไหน",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f5f9",
+  "theme_color": "#13265F",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
