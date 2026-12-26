@@ -384,8 +384,16 @@ const LAYOUTS = {
   '4c':[[0,0,2/3,1],[2/3,0,1/3,1/3],[2/3,1/3,1/3,1/3],[2/3,2/3,1/3,1/3]],
   '5a':[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,1/3,.5],[1/3,.5,1/3,.5],[2/3,.5,1/3,.5]],
   '6a':g(3,2), '6b':g(2,3), '9a':g(3,3),
+  /* แบบสำหรับรูปแนวตั้ง (ช่องสูงกว่ากว้าง) */
+  '4p':g(4,1),
+  '5p':[[0,0,.5,1],[.5,0,.25,.5],[.75,0,.25,.5],[.5,.5,.25,.5],[.75,.5,.25,.5]],
+  '6p':[[0,0,.25,.5],[.25,0,.25,.5],[.5,0,.25,.5],[.75,0,.25,.5],[0,.5,.5,.5],[.5,.5,.5,.5]],
+  '7p':[[0,0,.25,.5],[.25,0,.25,.5],[.5,0,.25,.5],[.75,0,.25,.5],[0,.5,1/3,.5],[1/3,.5,1/3,.5],[2/3,.5,1/3,.5]],
+  '7q':[[0,0,.4,1],[.4,0,.2,.5],[.6,0,.2,.5],[.8,0,.2,.5],[.4,.5,.2,.5],[.6,.5,.2,.5],[.8,.5,.2,.5]],
+  '8p':g(4,2),
+  '8q':[[0,0,1/3,.5],[1/3,0,1/3,.5],[2/3,0,1/3,.5],[0,.5,.2,.5],[.2,.5,.2,.5],[.4,.5,.2,.5],[.6,.5,.2,.5],[.8,.5,.2,.5]],
 };
-const LAYOUT_ORDER = Object.keys(LAYOUTS);
+const LAYOUT_ORDER = Object.keys(LAYOUTS).sort((a, b) => LAYOUTS[a].length - LAYOUTS[b].length);
 const MAXCELLS = 9;
 
 /* ---------- กรอบ ---------- */
@@ -771,6 +779,14 @@ function loadImage(file) {
   return new Promise((res, rej) => { const im = new Image(); im.onload = () => { const id = 'i' + (++imgSeq); IMG[id] = im; res(id); };
     im.onerror = () => rej(new Error('เปิดไฟล์รูปไม่ได้: ' + file.name)); im.src = URL.createObjectURL(file); });
 }
+/* เลือกแบบที่มีช่องพอ (น้อยที่สุด) และรูปทรงช่องใกล้กับรูปมากที่สุด เช่น รูปแนวตั้งได้ช่องแนวตั้ง */
+function bestLayout(need, imgIds) {
+  const n = Math.min(...LAYOUT_ORDER.map(k => LAYOUTS[k].length).filter(c => c >= need), MAXCELLS);
+  const R = innerRect(), ar = imgIds.map(id => IMG[id]).filter(Boolean).map(im => Math.log(im.naturalWidth / im.naturalHeight));
+  const avg = ar.length ? ar.reduce((a, b) => a + b, 0) / ar.length : 0;
+  const score = k => LAYOUTS[k].reduce((s, [, , w, h]) => s + Math.abs(Math.log(w * R.w / (h * R.h)) - avg), 0) / LAYOUTS[k].length;
+  return LAYOUT_ORDER.filter(k => LAYOUTS[k].length === n).sort((a, b) => score(a) - score(b))[0] || '9a';
+}
 async function addPhotos(files) {
   files = Array.from(files).filter(f => f.type.startsWith('image/')); if (!files.length) return;
   const ids = [];
@@ -779,7 +795,7 @@ async function addPhotos(files) {
   const used = S.cells.slice(0, n).filter(c => c.img).length;
   if (used + ids.length > n) {                    // รูปเกินช่อง → เปลี่ยนแบบที่มีช่องพอ
     const need = Math.min(MAXCELLS, used + ids.length);
-    const lay = LAYOUT_ORDER.find(k => LAYOUTS[k].length >= need) || '9a';
+    const lay = bestLayout(need, [...S.cells.filter(c => c.img).map(c => c.img), ...ids]);
     // ย้ายรูปที่มีอยู่ไปอยู่ต้นแถว
     const have = S.cells.filter(c => c.img); S.cells = [...have, ...S.cells.filter(c => !c.img)];
     S.layout = lay; n = LAYOUTS[lay].length;
