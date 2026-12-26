@@ -29,6 +29,8 @@
   header.top .spacer{flex:1}
   .hbtn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:15px}
   .hbtn:disabled{opacity:.35;cursor:default}
+  .hbtn.savebtn{background:var(--gold);color:#13265F;font-weight:700;font-size:13px;padding:6px 11px;white-space:nowrap}
+  .hbtn.savebtn:disabled{opacity:.7}
   .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:13.5px;white-space:nowrap}
   .btn:hover{border-color:#c7ccd9}
   .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
@@ -150,7 +152,7 @@
     .app{display:flex;flex-direction:column;flex:1;min-height:0;height:auto}
     .stage{display:contents}               /* แถบเครื่องมือ พรีวิว ปุ่มบันทึก กระจายเป็นแถวของหน้าจอ */
     .toolbar{order:-3;flex:none}
-    .wrap{order:-2;flex:0 0 auto;height:52%}
+    .wrap{order:-2;flex:0 0 auto;height:55%}
     .ctxbar{order:-1;padding:4px 6px;min-height:50px}
     .ctxbar button{height:40px;min-width:48px;font-size:10px}
     .ctxbar button i{font-size:16px}
@@ -161,13 +163,14 @@
     .tabs button{font-size:12.5px}
     .tabs button{padding:10px 8px 8px}
     .panels > section{padding:10px 14px 16px}
-    .status{position:static;order:5;padding:8px 12px;padding-bottom:calc(8px + env(safe-area-inset-bottom));flex:none}
-    .status .msg{display:none}
-    .status .btn.primary{flex:1}
+    .status{display:none}
+    aside{padding-bottom:env(safe-area-inset-bottom)}
+    header.top{gap:6px}
+    .hbtn{padding:6px 9px}
     textarea,select,input[type=text]{font-size:16px}
     .layouts{grid-template-columns:repeat(7,1fr);gap:5px}
     .emojis{grid-template-columns:repeat(8,1fr)}
-    .toast{bottom:80px}
+    .toast{bottom:calc(20px + env(safe-area-inset-bottom))}
   }
 </style>
 </head>
@@ -179,6 +182,7 @@
   <button class="hbtn" id="undoBtn" title="ย้อนกลับ (Ctrl+Z)">↶</button>
   <button class="hbtn" id="redoBtn" title="ทำซ้ำ (Ctrl+Y)">↷</button>
   <button class="hbtn hide" id="installBtn">📥 ติดตั้ง</button>
+  <button class="hbtn savebtn" id="saveBtn" title="บันทึกรูป PNG">💾 บันทึก</button>
 </header>
 <div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet"><h3 id="mTitle"></h3><div class="body" id="mBody"></div><div class="btns" id="mBtns"></div></div>
@@ -359,7 +363,7 @@
         <li><b>แถบเครื่องมือด่วน</b> — ใต้รูปพรีวิวจะมีปุ่มลัดเปลี่ยนตามสิ่งที่แตะเลือก: รูปในช่อง (เปลี่ยน/ซูม/พอดีช่อง/ลบ) · ข้อความ (แก้ข้อความ/สี/ขนาด) · สติ๊กเกอร์ · กด <b>✓ เสร็จ</b> เพื่อเลิกเลือก · <b>แตะข้อความสองครั้ง</b> เพื่อพิมพ์แก้ได้ทันที</li>
         <li><b>ลบทีละรูป</b> — แตะรูปหรือชิ้นงานให้มีกรอบเลือก แล้วแตะปุ่ม <b style="color:#E03131">×</b> สีแดงที่มุม (รูปที่เหลือจะเลื่อนมาแทนที่เอง) · กด ↶ เพื่อย้อนกลับได้</li>
         <li><b>ซูมด้วยมือ</b> — ใช้ <b>สองนิ้วถ่างออก/หนีบเข้า</b> บนรูปในช่องเพื่อซูม · บนข้อความ/สติ๊กเกอร์ = ย่อขยายและหมุนได้พร้อมกัน · บน PC ใช้ล้อเมาส์</li>
-        <li><b>บันทึก</b> — กด “บันทึกรูป” ได้ไฟล์ PNG ความละเอียดเต็ม ไม่มีเส้นช่วย</li>
+        <li><b>บันทึก</b> — กดปุ่ม <b>💾 บันทึก</b> สีทองที่มุมขวาบน ได้ไฟล์ PNG ความละเอียดเต็ม ไม่มีเส้นช่วย</li>
       </ol>
       <div class="hint">เคล็ดลับ: ปัดซ้าย–ขวาบนเมนูเพื่อเปลี่ยนหน้า · ↶ ↷ ด้านบน = ย้อนกลับ/ทำซ้ำ · บน PC กด Delete เพื่อลบชิ้นที่เลือก ปุ่มลูกศรเพื่อขยับละเอียด<br>รูปทั้งหมดทำงานในเครื่องคุณ ไม่ถูกอัปโหลดไปที่ไหน</div>
     </section>
@@ -385,7 +389,6 @@
     <div class="ctxbar" id="ctxbar"></div>
     <div class="status">
       <span class="msg" id="msg"></span>
-      <button class="btn primary" id="saveBtn">💾 บันทึกรูป (PNG)</button>
     </div>
   </div>
 </div>
@@ -1303,7 +1306,7 @@ async function shareNow(file) { try { await navigator.share({ files:[file] }); t
 $('saveBtn').onclick = async () => {
   const name = fileName(), btn = $('saveBtn'), label = btn.textContent;
   if (shareMode()) {
-    btn.disabled = true; btn.textContent = 'กำลังสร้างรูป…';
+    btn.disabled = true; btn.textContent = '⏳ รอสักครู่';
     const blob = await exportBlob(); btn.disabled = false; btn.textContent = label;
     const file = new File([blob], name, { type:'image/png' });
     if (!navigator.canShare({ files:[file] })) { saveBlob(blob, name); toast('✓ ดาวน์โหลดแล้ว'); return; }
@@ -1318,7 +1321,7 @@ $('saveBtn').onclick = async () => {
     try { h = await showSaveFilePicker({ suggestedName:name, types:[{ description:'รูป PNG', accept:{ 'image/png':['.png'] } }], id:'preeya-photo' }); }
     catch (e) { if (e.name === 'AbortError') return; h = null; }
   }
-  btn.disabled = true; btn.textContent = 'กำลังบันทึก…';
+  btn.disabled = true; btn.textContent = '⏳ กำลังบันทึก';
   try {
     const blob = await exportBlob();
     if (h) { const w = await h.createWritable(); await w.write(blob); await w.close(); toast('✓ บันทึกแล้ว: ' + h.name); }
@@ -1326,7 +1329,7 @@ $('saveBtn').onclick = async () => {
   } catch (e) { alert('บันทึกไม่สำเร็จ: ' + e.message); }
   finally { btn.disabled = false; btn.textContent = label; }
 };
-if (shareMode()) $('saveBtn').textContent = '📲 บันทึกรูป';
+if (shareMode()) $('saveBtn').textContent = '📲 บันทึก';
 addEventListener('beforeunload', e => { if (S.cells.some(c => c.img) || S.layers.length) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- ติดตั้งเป็นแอป ---------- */
