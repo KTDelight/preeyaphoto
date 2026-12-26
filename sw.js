@@ -1,6 +1,6 @@
 // Service worker ของแอป Preeya Photo — ทำให้เปิดใช้ได้แม้ไม่มีอินเทอร์เน็ต
-// เมื่อแก้ไฟล์ในแอปแล้วอัปโหลดใหม่ ให้เปลี่ยนเลขเวอร์ชันด้านล่าง (เช่น v2) เพื่อให้มือถือโหลดของใหม่
-const VERSION = 'preeya-photo-v8';
+// เมื่อแก้ไฟล์ในแอปแล้วอัปโหลดใหม่ ให้เปลี่ยนเลขเวอร์ชันด้านล่าง (เช่น v10) เพื่อให้มือถือโหลดของใหม่
+const VERSION = 'preeya-photo-v9';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
@@ -9,7 +9,10 @@ const SHELL = [
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache:'reload' = ดึงจากเซิร์ฟเวอร์จริง ไม่ใช้สำเนาเก่าในเบราว์เซอร์
+  e.waitUntil(caches.open(VERSION)
+    .then(c => c.addAll(SHELL.map(u => new Request(u, { cache:'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -25,11 +28,26 @@ self.addEventListener('fetch', e => {
   const sameOrigin = url.origin === self.location.origin;
   if (!sameOrigin && !FONT_HOSTS.includes(url.hostname)) return;
 
-  // ใช้ของในเครื่องก่อน (เร็ว + ออฟไลน์ได้) แล้วอัปเดตจากเน็ตอยู่เบื้องหลัง
+  // หน้าแอป (index.html): ดึงของใหม่จากเน็ตก่อนเสมอ ถ้าออฟไลน์ค่อยใช้ของในเครื่อง
+  const isPage = req.mode === 'navigate' || (sameOrigin && /\/(index\.html)?$/.test(url.pathname));
+  if (isPage) {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      try {
+        const res = await fetch(req, { cache:'no-cache' });
+        if (res && res.ok) cache.put('./index.html', res.clone());
+        return res;
+      } catch (err) {
+        return (await cache.match('./index.html')) || new Response('ออฟไลน์อยู่', { status:503, headers:{ 'Content-Type':'text/plain; charset=utf-8' } });
+      }
+    })());
+    return;
+  }
+
+  // ไฟล์อื่น (ไอคอน ฟอนต์): ใช้ของในเครื่องก่อน แล้วอัปเดตอยู่เบื้องหลัง
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    const cached = await cache.match(req, { ignoreSearch: sameOrigin }) ||
-                   (req.mode === 'navigate' ? await cache.match('./index.html') : undefined);
+    const cached = await cache.match(req, { ignoreSearch: sameOrigin });
     const network = fetch(req).then(res => {
       if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
       return res;

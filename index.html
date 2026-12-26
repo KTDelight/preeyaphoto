@@ -1454,7 +1454,18 @@ $('installBtn').onclick = async () => {
     '<ol><li>เปิดหน้านี้ด้วย <b>Safari</b></li><li>แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น ⬆︎)</li><li>เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> แล้วกด <b>เพิ่ม</b></li></ol>',
     [{ text:'เข้าใจแล้ว', primary:true }]);
 };
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW:', e)));
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache:'none' })
+    .then(r => { r.update(); document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update(); }); })
+    .catch(e => console.warn('SW:', e)));
+  // มีเวอร์ชันใหม่เข้ามาแทน → รีโหลดเองครั้งเดียว (ถ้ายังไม่ได้เริ่มแต่งรูป) ไม่งั้นแจ้งให้รู้
+  const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadSW || reloaded) return; reloaded = true;
+    if (!S.cells.some(c => c.img) && !S.layers.length) location.reload();
+    else toast('มีเวอร์ชันใหม่ของแอป — บันทึกงานแล้วปิดเปิดแอปใหม่เพื่ออัปเดต');
+  });
+}
 
 /* ---------- เริ่มต้น ---------- */
 syncAll(); commit(); ensureFonts(); requestAnimationFrame(() => { goTab(0, false); fit(); drawNow(); });
