@@ -38,7 +38,7 @@
   .btn:disabled{opacity:.45;cursor:default}
   .hide{display:none!important}
 
-  .app{display:grid;grid-template-columns:400px 1fr;height:calc(100% - 52px)}
+  .app{display:grid;grid-template-columns:360px 1fr;height:calc(100% - 52px)}
   aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;min-height:0}
   .tabbar{display:flex;border-bottom:1px solid var(--line);flex:none}
   .tabnav{flex:none;width:30px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer}
@@ -150,12 +150,15 @@
     .app{display:flex;flex-direction:column;flex:1;min-height:0;height:auto}
     .stage{display:contents}               /* แถบเครื่องมือ พรีวิว ปุ่มบันทึก กระจายเป็นแถวของหน้าจอ */
     .toolbar{order:-3;flex:none}
-    .wrap{order:-2;flex:0 0 auto;height:40%}
-    .ctxbar{order:-1;padding:6px 8px}
+    .wrap{order:-2;flex:0 0 auto;height:52%}
+    .ctxbar{order:-1;padding:4px 6px;min-height:50px}
+    .ctxbar button{height:40px;min-width:48px;font-size:10px}
+    .ctxbar button i{font-size:16px}
     aside{order:0;border-right:0;flex:1;min-height:0;border-top:1px solid var(--line)}
     .toolbar{padding:5px 8px;gap:6px}
     .toolbar .seg button{padding:5px 9px;font-size:12px}
-    .wrap{padding:8px}
+    .wrap{padding:4px}
+    .tabs button{font-size:12.5px}
     .tabs button{padding:10px 8px 8px}
     .panels > section{padding:10px 14px 16px}
     .status{position:static;order:5;padding:8px 12px;padding-bottom:calc(8px + env(safe-area-inset-bottom));flex:none}
@@ -776,7 +779,7 @@ const cv = $('cv'), cctx = cv.getContext('2d');
 let raf = 0;
 function draw() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawNow(); }); }
 function fit() {
-  const wrap = $('wrap'), pad = matchMedia('(max-width:899px)').matches ? 16 : 32;
+  const wrap = $('wrap'), pad = matchMedia('(max-width:899px)').matches ? 6 : 20;
   const aw = Math.max(50, wrap.clientWidth - pad), ah = Math.max(50, wrap.clientHeight - pad);
   const s = Math.min(aw / W(), ah / H());
   const cw = Math.floor(W() * s), ch = Math.floor(H() * s), dpr = Math.min(2, devicePixelRatio || 1);
