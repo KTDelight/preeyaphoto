@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Preeya Photo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&family=Kanit:wght@400;600;800&family=Mitr:wght@400;600&family=Sarabun:wght@400;700&family=Chonburi&family=Charm:wght@400;700&family=Itim&family=Pattaya&family=Sriracha&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&family=Kanit:wght@400;600;800&family=Mitr:wght@400;600&family=Sarabun:wght@400;700&family=Chonburi&family=Charm:wght@400;700&family=Itim&family=Pattaya&family=Sriracha&family=Mali:wght@400;700&family=Pridi:wght@400;700&family=Fahkwang:wght@400;600&family=Bai+Jamjuree:wght@400;700&family=Chakra+Petch:wght@400;700&family=Srisakdi:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{--brand:#13265F;--gold:#C9A24D;--bg:#f4f5f9;--panel:#fff;--line:#e3e6ee;--text:#1d2433;--muted:#6b7385;--ok:#2f9e44;--warn:#e8590c}
   *{box-sizing:border-box}
@@ -80,8 +80,8 @@
   .frames button{border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 3px 4px;cursor:pointer;font-size:11px;color:var(--muted)}
   .frames button canvas{width:100%;aspect-ratio:1;display:block;border-radius:5px;margin-bottom:3px}
   .frames button.on{border-color:var(--brand);color:var(--brand);font-weight:700;box-shadow:0 0 0 2px var(--brand) inset}
-  .presets{grid-template-columns:repeat(4,1fr)}
-  .presets button{border:1px solid var(--line);border-radius:9px;background:#f8f9fb;padding:8px 2px;cursor:pointer;font-size:15px;min-height:44px}
+  .presets{grid-template-columns:repeat(3,1fr)}
+  .presets button{border:1px solid var(--line);border-radius:9px;background:#f8f9fb;padding:8px 3px;cursor:pointer;font-size:15px;min-height:46px;overflow:hidden;white-space:nowrap}
   .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .chips::-webkit-scrollbar{display:none}
   .chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;cursor:pointer;font-size:12.5px}
@@ -259,6 +259,7 @@
     <section id="p-text" role="tabpanel">
       <div class="row"><button class="btn primary" id="addTextBtn">➕ เพิ่มข้อความ</button></div>
       <h2 class="sp">สไตล์สำเร็จรูป <span class="hint">(แตะเพื่อใช้กับข้อความที่เลือก)</span></h2>
+      <div class="chips" id="presetCats" style="margin-bottom:8px"></div>
       <div class="grid presets" id="presets"></div>
       <div class="empty" id="textEmpty">แตะข้อความบนรูปเพื่อแก้ไข หรือกด “เพิ่มข้อความ”</div>
       <div id="textCtl">
@@ -270,7 +271,9 @@
             <option value="Prompt">Prompt</option><option value="Kanit">Kanit</option><option value="Mitr">Mitr</option>
             <option value="Sarabun">Sarabun</option><option value="Chonburi">Chonburi (หรูหรา)</option><option value="Charm">Charm (ลายมือ)</option>
             <option value="Itim">Itim (น่ารัก)</option><option value="Mali">Mali (ลายมือ)</option><option value="Sriracha">Sriracha (ปากกา)</option>
-            <option value="Pattaya">Pattaya (ตัวเขียน)</option>
+            <option value="Pattaya">Pattaya (ตัวเขียน)</option><option value="Srisakdi">Srisakdi (ไทยวิจิตร)</option>
+            <option value="Pridi">Pridi (มีหัว เรียบหรู)</option><option value="Fahkwang">Fahkwang (คลาสสิก)</option>
+            <option value="Bai Jamjuree">Bai Jamjuree (ทันสมัย)</option><option value="Chakra Petch">Chakra Petch (เทคโน)</option>
           </select>
           <select id="t-weight" style="flex:.8"><option value="400">ปกติ</option><option value="600">หนา</option><option value="800">หนามาก</option></select>
         </div>
@@ -280,14 +283,23 @@
         <div class="row"><input type="color" id="t-color"><div class="swatches" id="swText"></div></div>
         <label class="f">จัดบรรทัด</label>
         <div class="seg" id="t-align"><button data-v="left">ชิดซ้าย</button><button data-v="center">กลาง</button><button data-v="right">ชิดขวา</button></div>
-        <details class="more" id="textMore"><summary>ตกแต่งเพิ่มเติม — ขอบ · เงา · พื้นหลัง · หมุน · ความทึบ</summary>
+        <details class="more" id="textMore"><summary>ตกแต่งเพิ่มเติม — ขอบ · เงา · ไล่สี · 3 มิติ · พื้นป้าย · ระยะตัวอักษร · หมุน</summary>
         <label class="chk"><input type="checkbox" id="t-stroke"> ขอบตัวอักษร</label>
         <div class="row" id="strokeRow" style="margin-top:6px"><input type="color" id="t-strokeColor">
           <div class="range" style="flex:1"><input type="range" id="t-strokeW" min="1" max="30"><output id="o-strokeW"></output></div></div>
         <label class="chk"><input type="checkbox" id="t-shadow"> เงา / เรืองแสง</label>
         <div class="row" id="shadowRow" style="margin-top:6px"><span style="font-size:12.5px;color:var(--muted)">สีเงา</span><input type="color" id="t-shadowColor"></div>
-        <label class="chk"><input type="checkbox" id="t-bg"> พื้นหลังแคปซูล</label>
-        <div class="row" id="bgRow" style="margin-top:6px"><span style="font-size:12.5px;color:var(--muted)">สีพื้น</span><input type="color" id="t-bgColor"></div>
+        <label class="chk"><input type="checkbox" id="t-stroke2"> ขอบชั้นนอก (ขอบสองชั้น)</label>
+        <div class="row" id="stroke2Row" style="margin-top:6px"><span style="font-size:12.5px;color:var(--muted)">สีขอบนอก</span><input type="color" id="t-stroke2Color"></div>
+        <label class="chk"><input type="checkbox" id="t-grad"> ไล่สีตัวอักษร (บน → ล่าง)</label>
+        <div class="row" id="gradRow" style="margin-top:6px"><span style="font-size:12.5px;color:var(--muted)">สีล่าง</span><input type="color" id="t-color2"></div>
+        <label class="chk"><input type="checkbox" id="t-hard"> ตัวนูน 3 มิติ</label>
+        <div class="row" id="hardRow" style="margin-top:6px"><span style="font-size:12.5px;color:var(--muted)">สีด้านข้าง</span><input type="color" id="t-hardColor"></div>
+        <label class="chk"><input type="checkbox" id="t-bg"> พื้นหลังป้าย</label>
+        <div class="row" id="bgRow" style="margin-top:6px"><span style="font-size:12.5px;color:var(--muted)">สีพื้น</span><input type="color" id="t-bgColor">
+          <div class="seg" id="t-bgShape" style="flex:1"><button data-v="pill">แคปซูล</button><button data-v="box">สี่เหลี่ยม</button></div></div>
+        <label class="f" for="t-spacing">ระยะห่างตัวอักษร</label>
+        <div class="range"><input type="range" id="t-spacing" min="0" max="60"><output id="o-tspacing"></output></div>
         <label class="f" for="t-rot">หมุน</label>
         <div class="range"><input type="range" id="t-rot" min="-180" max="180"><output id="o-trot"></output></div>
         <label class="f" for="t-op">ความทึบ</label>
@@ -439,16 +451,55 @@ const FRAME_DEFAULT_COLOR = { solid:'#ffffff', double:'#13265F', rounded:'#fffff
   stitch:'#F8F1E3', shadow:'#F4EEE2', gradient:'#C9A24D' };
 
 /* ---------- สไตล์ข้อความสำเร็จรูป ---------- */
+/* ค่าเริ่มของเอฟเฟกต์ทั้งหมด — ทุกสไตล์จะรีเซ็ตด้วยค่านี้ก่อน เพื่อไม่ให้เอฟเฟกต์ของสไตล์เก่าค้าง */
+const PRESET_BASE = { stroke:false, shadow:false, bg:false, bgShape:'pill', grad:false, color2:'#B8862B', hard:false, hardColor:'#13265F',
+  stroke2:false, stroke2Color:'#13265F', spacing:0 };
+const GOLD = { grad:true, color:'#FFF1B8', color2:'#B8862B' };
 const PRESETS = [
-  { name:'หัวข้อ', s:{ font:'Prompt', weight:'800', color:'#13265F', stroke:false, shadow:false, bg:false } },
-  { name:'ทองหรู', s:{ font:'Chonburi', weight:'400', color:'#E8C773', stroke:false, shadow:true, shadowColor:'#000000', bg:false } },
-  { name:'ลดราคา', s:{ font:'Kanit', weight:'800', color:'#ffffff', stroke:false, shadow:false, bg:true, bgColor:'#E03131' } },
-  { name:'ขอบดำ', s:{ font:'Kanit', weight:'800', color:'#ffffff', stroke:true, strokeColor:'#000000', strokeW:10, shadow:false, bg:false } },
-  { name:'ลายมือ', s:{ font:'Charm', weight:'600', color:'#13265F', stroke:false, shadow:false, bg:false } },
-  { name:'น่ารัก', s:{ font:'Itim', weight:'400', color:'#F06595', stroke:true, strokeColor:'#ffffff', strokeW:9, shadow:false, bg:false } },
-  { name:'นีออน', s:{ font:'Mitr', weight:'600', color:'#ffffff', stroke:false, shadow:true, shadowColor:'#22b8cf', bg:false } },
-  { name:'ป้ายกรมท่า', s:{ font:'Prompt', weight:'600', color:'#E8C773', stroke:false, shadow:false, bg:true, bgColor:'#13265F' } },
+  // พื้นฐาน
+  { cat:'basic', name:'หัวข้อ', s:{ font:'Prompt', weight:'800', color:'#13265F' } },
+  { cat:'basic', name:'ขอบดำ', s:{ font:'Kanit', weight:'800', color:'#ffffff', stroke:true, strokeColor:'#000000', strokeW:10 } },
+  { cat:'basic', name:'เงาดำ', s:{ font:'Kanit', weight:'800', color:'#ffffff', shadow:true, shadowColor:'#000000' } },
+  { cat:'basic', name:'มินิมอล', s:{ font:'Prompt', weight:'400', color:'#ffffff', spacing:30, shadow:true, shadowColor:'#000000' } },
+  { cat:'basic', name:'เรียบหรู', s:{ font:'Pridi', weight:'700', color:'#13265F', spacing:8 } },
+  { cat:'basic', name:'คลาสสิก', s:{ font:'Fahkwang', weight:'600', color:'#ffffff', spacing:5, shadow:true, shadowColor:'#000000' } },
+  { cat:'basic', name:'ฟ้าคราม', s:{ font:'Bai Jamjuree', weight:'700', color:'#1971C2', hard:true, hardColor:'#A5D8FF' } },
+  { cat:'basic', name:'เทคโน', s:{ font:'Chakra Petch', weight:'700', color:'#E3FAFC', shadow:true, shadowColor:'#22B8CF', spacing:6 } },
+  // ทอง / หรูหรา
+  { cat:'gold', name:'ทองหรู', s:{ font:'Chonburi', weight:'400', color:'#E8C773', shadow:true, shadowColor:'#000000' } },
+  { cat:'gold', name:'ทองไล่เฉด', s:{ font:'Chonburi', weight:'400', ...GOLD, shadow:true, shadowColor:'#000000' } },
+  { cat:'gold', name:'ทองขอบกรม', s:{ font:'Kanit', weight:'800', ...GOLD, stroke:true, strokeColor:'#13265F', strokeW:9 } },
+  { cat:'gold', name:'ทองนูน', s:{ font:'Kanit', weight:'800', ...GOLD, hard:true, hardColor:'#6B4A12' } },
+  { cat:'gold', name:'ไทยวิจิตร', s:{ font:'Srisakdi', weight:'700', ...GOLD, shadow:true, shadowColor:'#000000' } },
+  { cat:'gold', name:'ตัวเขียนทอง', s:{ font:'Pattaya', weight:'400', ...GOLD, stroke:true, strokeColor:'#13265F', strokeW:6 } },
+  { cat:'gold', name:'ป้ายดำทอง', s:{ font:'Chonburi', weight:'400', ...GOLD, bg:true, bgShape:'box', bgColor:'#111111', spacing:8 } },
+  { cat:'gold', name:'ป้ายกรมท่า', s:{ font:'Prompt', weight:'600', color:'#E8C773', bg:true, bgColor:'#13265F' } },
+  // ขายของ / ป้าย
+  { cat:'sale', name:'ลดราคา', s:{ font:'Kanit', weight:'800', color:'#ffffff', bg:true, bgColor:'#E03131' } },
+  { cat:'sale', name:'ป้ายแดง', s:{ font:'Kanit', weight:'800', color:'#ffffff', bg:true, bgShape:'box', bgColor:'#C92A2A' } },
+  { cat:'sale', name:'ป้ายเหลือง', s:{ font:'Kanit', weight:'800', color:'#111111', bg:true, bgShape:'box', bgColor:'#FFD43B' } },
+  { cat:'sale', name:'ป้ายขาว', s:{ font:'Prompt', weight:'600', color:'#13265F', bg:true, bgColor:'#ffffff' } },
+  { cat:'sale', name:'ป้ายเขียว', s:{ font:'Kanit', weight:'600', color:'#ffffff', bg:true, bgColor:'#2F9E44' } },
+  { cat:'sale', name:'3D แดง', s:{ font:'Kanit', weight:'800', color:'#ffffff', hard:true, hardColor:'#C92A2A' } },
+  { cat:'sale', name:'3D กรม', s:{ font:'Prompt', weight:'800', color:'#E8C773', hard:true, hardColor:'#13265F' } },
+  { cat:'sale', name:'ป๊อปเหลือง', s:{ font:'Kanit', weight:'800', color:'#FFD43B', stroke:true, strokeColor:'#000000', strokeW:9, hard:true, hardColor:'#000000' } },
+  { cat:'sale', name:'ขอบสองชั้น', s:{ font:'Kanit', weight:'800', color:'#FFD43B', stroke:true, strokeColor:'#000000', strokeW:8, stroke2:true, stroke2Color:'#ffffff' } },
+  // น่ารัก / สีสัน
+  { cat:'cute', name:'น่ารัก', s:{ font:'Itim', weight:'400', color:'#F06595', stroke:true, strokeColor:'#ffffff', strokeW:9 } },
+  { cat:'cute', name:'สติ๊กเกอร์', s:{ font:'Itim', weight:'400', color:'#13265F', stroke:true, strokeColor:'#ffffff', strokeW:12, stroke2:true, stroke2Color:'#13265F' } },
+  { cat:'cute', name:'ลายมือ', s:{ font:'Charm', weight:'600', color:'#13265F' } },
+  { cat:'cute', name:'ลายมือม่วง', s:{ font:'Mali', weight:'700', color:'#7048E8', stroke:true, strokeColor:'#ffffff', strokeW:8 } },
+  { cat:'cute', name:'ปากกาแดง', s:{ font:'Sriracha', weight:'400', color:'#E03131' } },
+  { cat:'cute', name:'ไล่ชมพู', s:{ font:'Mitr', weight:'600', grad:true, color:'#FFA8D2', color2:'#9C36B5', stroke:true, strokeColor:'#ffffff', strokeW:6 } },
+  { cat:'cute', name:'ไล่ฟ้า', s:{ font:'Kanit', weight:'800', grad:true, color:'#66D9E8', color2:'#1864AB', stroke:true, strokeColor:'#ffffff', strokeW:6 } },
+  { cat:'cute', name:'พระอาทิตย์', s:{ font:'Kanit', weight:'800', grad:true, color:'#FFE066', color2:'#F03E3E', hard:true, hardColor:'#5F1A1A' } },
+  // นีออน
+  { cat:'neon', name:'นีออนฟ้า', s:{ font:'Mitr', weight:'600', color:'#ffffff', shadow:true, shadowColor:'#22B8CF' } },
+  { cat:'neon', name:'นีออนชมพู', s:{ font:'Mitr', weight:'600', color:'#ffffff', shadow:true, shadowColor:'#F06595' } },
+  { cat:'neon', name:'นีออนทอง', s:{ font:'Mitr', weight:'600', color:'#FFF3BF', shadow:true, shadowColor:'#FAB005' } },
+  { cat:'neon', name:'นีออนเขียว', s:{ font:'Chakra Petch', weight:'700', color:'#EBFBEE', shadow:true, shadowColor:'#40C057' } },
 ];
+const PRESET_CATS = [['all', 'ทั้งหมด'], ['basic', 'พื้นฐาน'], ['gold', 'ทอง/หรู'], ['sale', 'ขายของ'], ['cute', 'น่ารัก'], ['neon', 'นีออน']];
 
 /* ---------- สติ๊กเกอร์ ---------- */
 const BADGES = [
@@ -584,10 +635,13 @@ const BADGE_FONT = s => `800 ${s}px Kanit, "Leelawadee UI", sans-serif`;
 function metrics(L) {
   if (L.type === 'text') {
     mctx.font = fontStr(L);
+    if ('letterSpacing' in mctx) mctx.letterSpacing = (L.spacing ? L.size * L.spacing / 100 : 0) + 'px';
     const lines = (L.text || ' ').split('\n'), lh = L.size * 1.3;
     const widths = lines.map(s => mctx.measureText(s || ' ').width), tw = Math.max(1, ...widths);
-    const padX = L.bg ? L.size * .5 : 0, padY = L.bg ? L.size * .22 : 0, sw = L.stroke ? L.strokeW : 0;
-    return { lines, lh, tw, padX, padY, sw, w:tw + padX * 2 + sw, h:lines.length * lh + padY * 2 + sw };
+    if ('letterSpacing' in mctx) mctx.letterSpacing = '0px';
+    const padX = L.bg ? L.size * .5 : 0, padY = L.bg ? L.size * .22 : 0;
+    const sw = Math.max(L.stroke ? L.strokeW : 0, L.stroke2 ? (L.stroke ? L.strokeW : 0) + L.size * .16 : 0), dp = L.hard ? L.size * .08 : 0;
+    return { lines, lh, tw, padX, padY, sw, dp, w:tw + padX * 2 + sw + dp, h:lines.length * lh + padY * 2 + sw + dp };
   }
   if (L.type === 'emoji') return { w:L.size * 1.2, h:L.size * 1.2 };
   if (L.type === 'image') { const im = IMG[L.img]; const r = im ? im.height / im.width : 1; return { w:L.size, h:L.size * r }; }
@@ -606,15 +660,31 @@ function drawLayer(ctx, L) {
   ctx.translate(L.x * Wd, L.y * Hd); ctx.rotate(L.rot * Math.PI / 180); ctx.globalAlpha = (L.op ?? 100) / 100;
   if (L.flip) ctx.scale(-1, 1);
   if (L.type === 'text') {
-    if (L.bg) { ctx.fillStyle = L.bgColor; rr(ctx, -m.w / 2, -m.h / 2, m.w, m.h, Math.min(m.h / 2, L.size * .6)); ctx.fill(); }
+    if (L.bg) { ctx.fillStyle = L.bgColor; rr(ctx, -m.w / 2, -m.h / 2, m.w, m.h, L.bgShape === 'box' ? L.size * .1 : Math.min(m.h / 2, L.size * .6)); ctx.fill(); }
     ctx.font = fontStr(L); ctx.textBaseline = 'middle'; ctx.textAlign = L.align;
-    const x0 = L.align === 'left' ? -m.tw / 2 : L.align === 'right' ? m.tw / 2 : 0;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (L.spacing ? L.size * L.spacing / 100 : 0) + 'px';
+    ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+    const x0 = (L.align === 'left' ? -m.tw / 2 : L.align === 'right' ? m.tw / 2 : 0) - m.dp / 2;
+    const swIn = L.stroke ? L.strokeW : 0;
     m.lines.forEach((s, i) => {
-      const y = -m.h / 2 + m.padY + m.sw / 2 + m.lh * (i + .5);
-      if (L.shadow) { ctx.shadowColor = L.shadowColor; ctx.shadowBlur = L.size * .35; ctx.shadowOffsetY = L.shadowColor === '#000000' ? L.size * .06 : 0; }
-      if (L.stroke) { ctx.lineJoin = 'round'; ctx.miterLimit = 2; ctx.strokeStyle = L.strokeColor; ctx.lineWidth = L.strokeW; ctx.strokeText(s, x0, y); ctx.shadowColor = 'transparent'; }
-      ctx.fillStyle = L.color; ctx.fillText(s, x0, y); ctx.shadowColor = 'transparent';
+      const y = -m.h / 2 + m.padY + m.sw / 2 + m.lh * (i + .5) - m.dp / 2;
+      const glow = () => { if (L.shadow) { ctx.shadowColor = L.shadowColor; ctx.shadowBlur = L.size * .35; ctx.shadowOffsetY = L.shadowColor === '#000000' ? L.size * .06 : 0; } };
+      const noGlow = () => { ctx.shadowColor = 'transparent'; };
+      if (L.hard) {        // ตัวหนังสือนูน 3 มิติ: วาดซ้อนเยื้องลงขวา
+        const n = Math.max(2, Math.round(m.dp / 2)); ctx.fillStyle = ctx.strokeStyle = L.hardColor;
+        for (let k = n; k >= 1; k--) { const o = m.dp * k / n; if (k === n) glow(); else noGlow();
+          if (L.stroke2 || swIn) { ctx.lineWidth = m.sw; ctx.strokeText(s, x0 + o, y + o); }
+          ctx.fillText(s, x0 + o, y + o); }
+        noGlow();
+      }
+      if (L.stroke2) { if (!L.hard) glow(); ctx.strokeStyle = L.stroke2Color; ctx.lineWidth = m.sw; ctx.strokeText(s, x0, y); noGlow(); }
+      if (L.stroke) { if (!L.hard && !L.stroke2) glow(); ctx.strokeStyle = L.strokeColor; ctx.lineWidth = swIn; ctx.strokeText(s, x0, y); noGlow(); }
+      if (!L.hard && !L.stroke && !L.stroke2) glow();
+      if (L.grad) { const g = ctx.createLinearGradient(0, y - L.size * .5, 0, y + L.size * .5); g.addColorStop(0, L.color); g.addColorStop(1, L.color2 || L.color); ctx.fillStyle = g; }
+      else ctx.fillStyle = L.color;
+      ctx.fillText(s, x0, y); noGlow();
     });
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   } else if (L.type === 'emoji') {
     ctx.font = `${L.size}px ${EMOJI_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(L.ch, 0, L.size * .05);
@@ -1022,17 +1092,45 @@ $('lDown').onclick = () => { const i = S.layers.findIndex(l => l.id === selId); 
 
 /* ---------- แท็บ ข้อความ ---------- */
 const textDefaults = () => ({ type:'text', text:'พิมพ์ข้อความ', font:'Prompt', weight:'800', size:90, color:'#ffffff', align:'center',
-  stroke:false, strokeColor:'#000000', strokeW:8, shadow:true, shadowColor:'#000000', bg:false, bgColor:'#13265F' });
+  ...PRESET_BASE, stroke:false, strokeColor:'#000000', strokeW:8, shadow:true, shadowColor:'#000000', bg:false, bgColor:'#13265F' });
 $('addTextBtn').onclick = () => { addLayer(textDefaults()); setTimeout(() => { const t = $('t-text'); if (!matchMedia('(pointer:coarse)').matches) { t.focus(); t.select(); } }, 350); };
-PRESETS.forEach(p => { const b = document.createElement('button'); b.textContent = p.name;
-  b.style.fontFamily = `"${p.s.font}", sans-serif`; b.style.fontWeight = p.s.weight; b.style.color = p.s.color;
-  if (p.s.bg) b.style.background = p.s.bgColor; else if (lum(p.s.color) > .7) b.style.background = '#3a4560';
-  if (p.s.stroke) b.style.webkitTextStroke = `1px ${p.s.strokeColor}`;
-  if (p.s.shadow) b.style.textShadow = `0 0 6px ${p.s.shadowColor}`;
+/* ปุ่มสไตล์: พรีวิวด้วย CSS ให้หน้าตาใกล้ของจริง */
+let presetCat = 'all';
+function presetBtn(p) {
+  const s = { ...PRESET_BASE, ...p.s }, b = document.createElement('button'), t = document.createElement('span');
+  t.textContent = p.name; t.style.fontFamily = `"${s.font}", sans-serif`; t.style.fontWeight = s.weight;
+  if (s.spacing) t.style.letterSpacing = (s.spacing / 100) + 'em';
+  const sh = [];
+  if (s.stroke2) for (const [x, y] of [[2,0],[-2,0],[0,2],[0,-2],[2,2],[-2,-2],[2,-2],[-2,2]]) sh.push(`${x * 1.6}px ${y * 1.6}px 0 ${s.stroke2Color}`);
+  if (s.stroke) for (const [x, y] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]) sh.push(`${x}px ${y}px 0 ${s.strokeColor}`);
+  if (s.hard) sh.push(`2px 2px 0 ${s.hardColor}`, `3px 3px 0 ${s.hardColor}`);
+  if (s.shadow) sh.push(`0 0 7px ${s.shadowColor}`);
+  if (s.grad) { t.style.background = `linear-gradient(${s.color}, ${s.color2})`; t.style.webkitBackgroundClip = t.style.backgroundClip = 'text'; t.style.color = 'transparent';
+    const f = [];
+    if (s.stroke) for (const d of ['1px 0', '-1px 0', '0 1px', '0 -1px']) f.push(`drop-shadow(${d} 0 ${s.strokeColor})`);
+    if (s.hard) f.push(`drop-shadow(2px 2px 0 ${s.hardColor})`);
+    if (s.shadow) f.push(`drop-shadow(0 0 4px ${s.shadowColor})`);
+    if (f.length) t.style.filter = f.join(' '); }
+  else { t.style.color = s.color; if (sh.length) t.style.textShadow = sh.join(','); }
+  if (s.bg && s.grad) b.style.background = s.bgColor;
+  else if (s.bg) { t.style.background = s.bgColor; t.style.padding = '2px 9px'; t.style.borderRadius = s.bgShape === 'box' ? '4px' : '99px'; }
+  if (!s.bg && (lum(s.color) > .7 || p.cat === 'neon')) b.style.background = '#2c3550';
+  b.appendChild(t); b.title = p.name;
   b.onclick = () => { const L = selLayer();
-    if (L && L.type === 'text') { Object.assign(L, p.s); ensureFonts(); syncText(); commit(); draw(); }
-    else addLayer(Object.assign(textDefaults(), p.s)); };
-  $('presets').appendChild(b); });
+    if (L && L.type === 'text') { Object.assign(L, PRESET_BASE, p.s); ensureFonts(); syncText(); commit(); draw(); }
+    else addLayer(Object.assign(textDefaults(), PRESET_BASE, p.s)); };
+  return b;
+}
+function renderPresets() {
+  const box = $('presets'); box.innerHTML = '';
+  PRESETS.filter(p => presetCat === 'all' || p.cat === presetCat).forEach(p => box.appendChild(presetBtn(p)));
+  document.querySelectorAll('#presetCats button').forEach(b => b.classList.toggle('on', b.dataset.v === presetCat));
+}
+PRESET_CATS.forEach(([v, n]) => { const b = document.createElement('button'); b.dataset.v = v; b.textContent = n;
+  b.onclick = () => { presetCat = v; renderPresets(); }; $('presetCats').appendChild(b); });
+renderPresets();
+// โหลดฟอนต์ของปุ่มสไตล์ล่วงหน้า (ให้พรีวิวถูกฟอนต์)
+if (document.fonts) setTimeout(() => [...new Set(PRESETS.map(p => `${p.s.weight} 20px "${p.s.font}"`))].forEach(f => document.fonts.load(f).catch(() => {})), 800);
 const tL = () => { const L = selLayer(); return L && L.type === 'text' ? L : null; };
 const setT = (k, v) => { const L = tL(); if (L) { L[k] = v; draw(); } };
 $('t-text').addEventListener('input', e => setT('text', e.target.value)); $('t-text').addEventListener('change', commit);
@@ -1042,9 +1140,14 @@ const syncTSize = rangeBind('t-size', 'o-tsize', px, () => tL()?.size, v => setT
 const syncTStrokeW = rangeBind('t-strokeW', 'o-strokeW', px, () => tL()?.strokeW, v => setT('strokeW', v));
 const syncTRot = rangeBind('t-rot', 'o-trot', deg, () => tL() ? Math.round(tL().rot) : null, v => setT('rot', v));
 const syncTOp = rangeBind('t-op', 'o-top', pct, () => tL()?.op, v => setT('op', v));
-for (const [id, k] of [['t-color', 'color'], ['t-strokeColor', 'strokeColor'], ['t-shadowColor', 'shadowColor'], ['t-bgColor', 'bgColor']]) {
+for (const [id, k] of [['t-color', 'color'], ['t-strokeColor', 'strokeColor'], ['t-shadowColor', 'shadowColor'], ['t-bgColor', 'bgColor'],
+  ['t-stroke2Color', 'stroke2Color'], ['t-color2', 'color2'], ['t-hardColor', 'hardColor']]) {
   $(id).addEventListener('input', e => setT(k, e.target.value)); $(id).addEventListener('change', commit); }
-for (const [id, k] of [['t-stroke', 'stroke'], ['t-shadow', 'shadow'], ['t-bg', 'bg']]) $(id).onchange = e => { setT(k, e.target.checked); syncText(); commit(); };
+for (const [id, k] of [['t-stroke', 'stroke'], ['t-shadow', 'shadow'], ['t-bg', 'bg'], ['t-stroke2', 'stroke2'], ['t-grad', 'grad'], ['t-hard', 'hard']])
+  $(id).onchange = e => { const L = tL(); if (L) for (const q in PRESET_BASE) if (L[q] === undefined) L[q] = PRESET_BASE[q];
+    setT(k, e.target.checked); syncText(); commit(); };
+const syncTSpacing = rangeBind('t-spacing', 'o-tspacing', pct, () => tL()?.spacing || 0, v => setT('spacing', v));
+document.querySelectorAll('#t-bgShape button').forEach(b => b.onclick = () => { setT('bgShape', b.dataset.v); syncText(); commit(); });
 swatches('swText', c => { setT('color', c); $('t-color').value = c; commit(); });
 document.querySelectorAll('#t-align button').forEach(b => b.onclick = () => { setT('align', b.dataset.v); syncText(); commit(); });
 function syncText() {
@@ -1056,6 +1159,12 @@ function syncText() {
   $('t-stroke').checked = L.stroke; $('t-strokeColor').value = L.strokeColor; $('strokeRow').classList.toggle('hide', !L.stroke);
   $('t-shadow').checked = L.shadow; $('t-shadowColor').value = L.shadowColor; $('shadowRow').classList.toggle('hide', !L.shadow);
   $('t-bg').checked = L.bg; $('t-bgColor').value = L.bgColor; $('bgRow').classList.toggle('hide', !L.bg);
+  const D = { ...PRESET_BASE, ...L };
+  $('t-stroke2').checked = !!L.stroke2; $('t-stroke2Color').value = D.stroke2Color; $('stroke2Row').classList.toggle('hide', !L.stroke2);
+  $('t-grad').checked = !!L.grad; $('t-color2').value = D.color2; $('gradRow').classList.toggle('hide', !L.grad);
+  $('t-hard').checked = !!L.hard; $('t-hardColor').value = D.hardColor; $('hardRow').classList.toggle('hide', !L.hard);
+  document.querySelectorAll('#t-bgShape button').forEach(b => b.classList.toggle('on', b.dataset.v === D.bgShape));
+  syncTSpacing();
   document.querySelectorAll('#t-align button').forEach(b => b.classList.toggle('on', b.dataset.v === L.align));
   syncTSize(); syncTStrokeW(); syncTRot(); syncTOp();
 }
